@@ -1,51 +1,61 @@
 # Auto-Pokemon
 
-# Translations
+## Overview
 
-Currently, there are these translations of **bash-handbook**:
+Auto-Pokemon is a Java API testing project for practicing automated tests against
+the [PokeAPI](https://pokeapi.co/). It includes service-level tests, REST Assured
+HTTP tests, and WireMock-based CRUD examples.
 
-- [Português (Brasil)](/translations/pt-BR/README.md)
-- [Chinese](/translations/zh-TW/README.md)
-- [Korean](/translations/ko-KR/README.md)
+## Technology Stack
 
-## Description
+- Java 26 and Maven
+- TestNG 7 for test execution
+- Retrofit 3 and OkHttp 5 for the application API client
+- REST Assured 7 and JsonPath for HTTP testing and JSON assertions
+- WireMock 3 for local HTTP stubs
+- AssertJ for fluent assertions
+- SLF4J for logging
 
-This is a simple project on order to have an easy-to-understand example of API Testing Automated with Maven Configuration and TestNG being the runner, based on some simple test cases
-
-Some simple extras features useful for a Selenium project are also implemented and ready to use: 
-- Use Retrofit2 to execute the API requests
-- Use log4j to show the functionality with text
-- Use AsertJ for create more complete assertions
-	
 ## Requirements
 
-you should to have the next tools for run this project:
+- JDK 26
+- Maven
+- Git
+- Internet access to run tests that call the live PokeAPI
 
-- [Git](https://git-scm.com/)
-- [Maven](https://maven.apache.org/)
-- [JDK 1.8](https://www.oracle.com/mx/java/technologies/javase/javase-jdk8-downloads.html)
-- [Eclipse](https://www.eclipse.org/) (Optional)
-	
-	
-## Instructions
+## Getting Started
 
-1 - you should download the github project, in your cmd go to your workspace and type:
+Clone the repository and run the test suite from the project directory:
 
-```
-$ git clone https://github.com/rogervalo/Auto-Pokemon.git
-```
-
-
-Remember, you should have git installed on your local PC, and you new to have github installed
-
-2 - Then enter to your project on the bash, and install the dependencies:
-
-```
-$ mvn install
+```bash
+git clone https://github.com/rogervalo/Auto-Pokemon.git
+cd Auto-Pokemon
+mvn test
 ```
 
-3 - finally when all the dependencies are already downloaded, you can run the Test Cases with the command : 
+Maven downloads the dependencies and runs the TestNG suite configured in
+[`testng.xml`](./testng.xml).
 
-```
-$ mvn test
-```
+## Tests
+
+The configured suite includes:
+
+- [`Tests.java`](./src/test/java/com/rogelio/mx/test/Tests.java): service-level
+  checks for the Pokemon list, the first Pokemon (`spearow`), and contest types.
+- [`TestResstAssured.java`](./src/test/java/com/rogelio/mx/test/TestResstAssured.java):
+  the same three live API scenarios implemented with REST Assured, plus local
+  WireMock examples for:
+  - Listing Pokemon and looking them up by ID or name
+  - Handling a missing Pokemon (`404 Not Found`)
+  - Creating (`POST`), replacing (`PUT`), and partially updating (`PATCH`)
+    resources
+  - Deleting a resource (`DELETE`) and verifying it cannot be found afterward
+
+The live PokeAPI tests require an internet connection. The WireMock CRUD tests
+run against a local server and do not call the external API.
+
+[`WireMockTestBase.java`](./src/test/java/com/rogelio/mx/test/WireMockTestBase.java)
+starts WireMock on an available port, clears stubs before each test, and shuts
+the server down after the test class completes.
+[`mock-pokemon-data.json`](./src/test/resources/mock-pokemon-data.json) provides
+the detailed Pokemon catalog used by the mock tests.
