@@ -14,7 +14,6 @@ import com.rogelio.mx.models.PokemonResults;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Call;
-import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
@@ -25,101 +24,66 @@ import static com.rogelio.mx.constants.ApiConstants.API_BASE_URL;
 public class PokemonClientServices {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PokemonClientServices.class);
+	private static final PokemonClientServices INSTANCE = new PokemonClientServices();
 
-	private Retrofit pokemonRepository;
-
-	private Collection<Pokemon> pokemonList = null;
-	private ContestTypeResult contestTypeResult = null;
-	
-
-	private static PokemonClientServices pokemonClientServices;
+	private final PokemonRepository pokemonRepository;
 
 	private PokemonClientServices() {
-		try {
-			pokemonRepository = new Retrofit.Builder().baseUrl(API_BASE_URL)
-					.addConverterFactory(GsonConverterFactory.create())
-					.client(new OkHttpClient.Builder().connectTimeout(TIMEOUT_FIVE_SECONDS, TimeUnit.SECONDS)
-							.readTimeout(TIMEOUT_FIVE_SECONDS, TimeUnit.SECONDS)
-							.addInterceptor(new HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY))
-							.build())
-					.build();
-			// .create(PockemonClientService.class);
-		} catch (Exception e) {
-			LOGGER.error("Could not create the service", e);
-		}
+		Retrofit retrofit = new Retrofit.Builder().baseUrl(API_BASE_URL)
+				.addConverterFactory(GsonConverterFactory.create())
+				.client(new OkHttpClient.Builder().connectTimeout(TIMEOUT_FIVE_SECONDS, TimeUnit.SECONDS)
+						.readTimeout(TIMEOUT_FIVE_SECONDS, TimeUnit.SECONDS)
+						.addInterceptor(new HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY))
+						.build())
+				.build();
+		pokemonRepository = retrofit.create(PokemonRepository.class);
 	}
 
-	public Collection<Pokemon> getListPoquedex(int offset, int limit) {
-		if(offset < 1 || limit < 1) {
-			offset = 20;
-			limit = 20;
+	public Collection<Pokemon> getPokemonList(int offset, int limit) {
+		if (offset < 0) {
+			throw new IllegalArgumentException("offset must not be negative");
 		}
-		PokemonRepository jgsonPlaceHolderApi = pokemonRepository.create(PokemonRepository.class);
-		Call<PokemonResults> call = jgsonPlaceHolderApi.getPokemonList(offset, limit);
-		call.enqueue(new Callback<PokemonResults>() {
-			@Override
-			public void onResponse(Call<PokemonResults> call, Response<PokemonResults> response) {
-				// TODO Auto-generated method stub
-				if (!response.isSuccessful()) {
-					LOGGER.error("Codigo Respuesta: ", response.code());
-					return;
-				} else {
-					pokemonList = response.body().getPokemonesList();
-				}
-			}
-
-			@Override
-			public void onFailure(Call<PokemonResults> call, Throwable t) {
-				LOGGER.error("Erro : ", t.getMessage());
-
-			}
-		});
+		if (limit < 1) {
+			throw new IllegalArgumentException("limit must be positive");
+		}
+		Call<PokemonResults> call = pokemonRepository.getPokemonList(offset, limit);
 		try {
-			new Thread().sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			Response<PokemonResults> response = call.execute();
+			if (!response.isSuccessful()) {
+				LOGGER.error("Pokemon list response code: {}", response.code());
+				throw new IllegalStateException("Pokemon API returned HTTP " + response.code());
+			}
+			PokemonResults body = response.body();
+			if (body == null || body.getPokemonesList() == null) {
+				throw new IllegalStateException("Pokemon API returned an empty response");
+			}
+			return body.getPokemonesList();
+		} catch (java.io.IOException e) {
+			LOGGER.error("Could not retrieve the Pokemon list", e);
+			throw new IllegalStateException("Could not retrieve the Pokemon list", e);
 		}
-		return pokemonList;
 	}
-	
-	
 
 	public static PokemonClientServices getInstance() {
-		if (pokemonClientServices == null) {
-			pokemonClientServices = new PokemonClientServices();
-		}
-		return pokemonClientServices;
+		return INSTANCE;
 	}
 
 	public ContestTypeResult getPokemonContestType() {
-		PokemonRepository jgsonPlaceHolderApi = pokemonRepository.create(PokemonRepository.class);
-		Call<ContestTypeResult> call = jgsonPlaceHolderApi.getContestType();
-		call.enqueue(new Callback<ContestTypeResult>() {
-			@Override
-			public void onResponse(Call<ContestTypeResult> call, Response<ContestTypeResult> response) {
-				// TODO Auto-generated method stub
-				if (!response.isSuccessful()) {
-					LOGGER.error("Codigo Respuesta: ", response.code());
-					return;
-				} else {
-					contestTypeResult = response.body();
-				}
-			}
-
-			@Override
-			public void onFailure(Call<ContestTypeResult> call, Throwable t) {
-				LOGGER.error("Erro : ", t.getMessage());
-
-			}
-		});
+		Call<ContestTypeResult> call = pokemonRepository.getContestType();
 		try {
-			new Thread().sleep(5000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			Response<ContestTypeResult> response = call.execute();
+			if (!response.isSuccessful()) {
+				LOGGER.error("Contest type response code: {}", response.code());
+				throw new IllegalStateException("Pokemon API returned HTTP " + response.code());
+			}
+			ContestTypeResult contestTypeResult = response.body();
+			if (contestTypeResult == null || contestTypeResult.getResults() == null) {
+				throw new IllegalStateException("Pokemon API returned an empty contest type response");
+			}
+			return contestTypeResult;
+		} catch (java.io.IOException e) {
+			LOGGER.error("Could not retrieve contest types", e);
+			throw new IllegalStateException("Could not retrieve contest types", e);
 		}
-		return contestTypeResult;
 	}
-	
 }

@@ -4,8 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 
-import org.assertj.core.api.Assertions;
-import org.assertj.core.util.Arrays;
 import org.testng.annotations.Test;
 
 import com.rogelio.mx.service.PokemonService;
@@ -33,7 +31,7 @@ public class Tests {
 	@Test(description = "R002: The user should be able to identify all the pokemons contest type")
 	public void test003() {
 		List<String> contestType = PokemonService.getInstance().getPokemonsContestType();
-		Assertions.assertThat(contestType.containsAll(Arrays.asList(CONTEST_TYPES))).as("contest type list is not equals").isTrue();
+		assertThat(contestType).containsExactlyInAnyOrder(CONTEST_TYPES);
 	}
 	
 

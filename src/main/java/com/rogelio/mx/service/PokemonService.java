@@ -1,6 +1,7 @@
 package com.rogelio.mx.service;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -11,25 +12,26 @@ import com.rogelio.mx.models.Pokemon;
 
 public class PokemonService {
 	
-	private static PokemonService pokemonService;
+	private static final PokemonService INSTANCE = new PokemonService();
 	
 	private static final Logger LOGGER = LoggerFactory.getLogger(PokemonService.class);
 	
-	@SuppressWarnings("unused")
-	private void getPokemon() {
-	}
-
 	public ArrayList<Pokemon> getPokemones() {
-		return new ArrayList<Pokemon>(PokemonClientServices.getInstance().getListPoquedex(0, 0));
+		Collection<Pokemon> pokemons = PokemonClientServices.getInstance().getPokemonList(20, 20);
+		return new ArrayList<>(pokemons);
 	}
 	
 	public Pokemon getFirstPokemon() {
-		return (new ArrayList<Pokemon>(PokemonClientServices.getInstance().getListPoquedex(0, 0))).get(0);
+		Collection<Pokemon> pokemons = PokemonClientServices.getInstance().getPokemonList(20, 20);
+		if (pokemons.isEmpty()) {
+			throw new IllegalStateException("The Pokemon API returned no Pokemon");
+		}
+		return pokemons.iterator().next();
 	}
 	
 	public List<String> getPokemonsContestType() {
-		List<ContestType> contestTypeList = new ArrayList<ContestType>(PokemonClientServices.getInstance().getPokemonContestType().getResults());
-		List<String> contestTypeNames = new ArrayList<String>();
+		List<ContestType> contestTypeList = new ArrayList<>(PokemonClientServices.getInstance().getPokemonContestType().getResults());
+		List<String> contestTypeNames = new ArrayList<>();
 		for(ContestType contestType : contestTypeList) {
 			contestTypeNames.add(contestType.getName());
 			LOGGER.info(contestType.getName());
@@ -39,10 +41,7 @@ public class PokemonService {
 	
 	
 	public static PokemonService getInstance() {
-		if(pokemonService == null) {
-			pokemonService = new PokemonService();
-		}
-		return pokemonService;
+		return INSTANCE;
 	}
 
 	

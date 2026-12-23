@@ -1,0 +1,424 @@
+{
+  "metadata": {
+    "catalog": "Kanto Field Research Pokedex",
+    "schemaVersion": "2.1.0",
+    "generatedAt": "2026-12-22T12:00:00Z",
+    "locale": "en-US",
+    "currency": "USD",
+    "source": "Auto-Pokemon WireMock test fixture",
+    "license": "Synthetic test data",
+    "curators": ["Professor Oak", "Kanto Research Team"],
+    "release": {
+      "region": "Kanto",
+      "season": "winter",
+      "revision": 14
+    }
+  },
+  "pagination": {
+    "page": 1,
+    "pageSize": 3,
+    "total": 3,
+    "hasNext": false
+  },
+  "results": [
+    {
+      "id": 21,
+      "name": "spearow",
+      "displayName": "Spearow",
+      "genus": "Tiny Bird Pokemon",
+      "generation": "generation-i",
+      "isLegendary": false,
+      "isMythical": false,
+      "height": 3,
+      "weight": 2,
+      "baseExperience": 52,
+      "captureRate": 255,
+      "friendship": 70,
+      "genderRatio": {
+        "femalePercent": 50.0,
+        "malePercent": 50.0,
+        "genderless": false
+      },
+      "types": [
+        {
+          "slot": 1,
+          "name": "normal",
+          "damageRelations": {
+            "doubleDamageFrom": ["fighting"],
+            "halfDamageFrom": [],
+            "noDamageFrom": ["ghost"]
+          }
+        },
+        {
+          "slot": 2,
+          "name": "flying",
+          "damageRelations": {
+            "doubleDamageFrom": ["electric", "ice", "rock"],
+            "halfDamageFrom": ["bug", "grass", "fighting"],
+            "noDamageFrom": ["ground"]
+          }
+        }
+      ],
+      "abilities": [
+        {
+          "slot": 1,
+          "name": "keen-eye",
+          "isHidden": false,
+          "effect": "Prevents accuracy from being lowered."
+        },
+        {
+          "slot": 2,
+          "name": "sniper",
+          "isHidden": true,
+          "effect": "Increases the damage of critical hits."
+        }
+      ],
+      "stats": [
+        {"name": "hp", "baseStat": 40, "effort": 0},
+        {"name": "attack", "baseStat": 60, "effort": 0},
+        {"name": "defense", "baseStat": 30, "effort": 0},
+        {"name": "special-attack", "baseStat": 31, "effort": 0},
+        {"name": "special-defense", "baseStat": 31, "effort": 0},
+        {"name": "speed", "baseStat": 70, "effort": 1}
+      ],
+      "training": {
+        "growthRate": "medium-slow",
+        "eggGroups": ["flying"],
+        "hatchCounter": 15,
+        "levelRange": {"minimum": 1, "maximum": 100},
+        "experienceAtLevel100": 1059860
+      },
+      "evolution": {
+        "chain": ["spearow", "fearow"],
+        "stage": 1,
+        "next": [
+          {
+            "species": "fearow",
+            "trigger": "level-up",
+            "minimumLevel": 20,
+            "conditions": []
+          }
+        ]
+      },
+      "habitat": {
+        "name": "rough-terrain",
+        "climate": "temperate",
+        "locations": ["route-3", "route-4", "route-9", "route-22"],
+        "availability": {
+          "day": true,
+          "night": true,
+          "weather": ["clear", "windy"]
+        }
+      },
+      "moves": [
+        {
+          "name": "peck",
+          "learnMethod": "level-up",
+          "levelLearnedAt": 1,
+          "type": "flying",
+          "power": 35,
+          "accuracy": 100
+        },
+        {
+          "name": "growl",
+          "learnMethod": "level-up",
+          "levelLearnedAt": 1,
+          "type": "normal",
+          "power": null,
+          "accuracy": 100
+        },
+        {
+          "name": "drill-peck",
+          "learnMethod": "level-up",
+          "levelLearnedAt": 37,
+          "type": "flying",
+          "power": 80,
+          "accuracy": 100
+        }
+      ],
+      "battleProfile": {
+        "roles": ["physical-attacker", "scout"],
+        "preferredRange": "mid-air",
+        "weaknesses": ["electric", "ice", "rock"],
+        "resistances": ["bug", "grass"],
+        "immunities": ["ground", "ghost"]
+      },
+      "market": {
+        "currency": "USD",
+        "estimatedValue": 125.5,
+        "priceBand": {"minimum": 80.0, "maximum": 210.0},
+        "updatedAt": "2026-12-20T09:30:00Z",
+        "availability": "common",
+        "tradeLevel": 12
+      },
+      "artwork": {
+        "default": "https://assets.example.test/pokemon/21.png",
+        "shiny": "https://assets.example.test/pokemon/21-shiny.png",
+        "sprite": "https://assets.example.test/sprites/21.png"
+      },
+      "metadata": {
+        "recordedBy": "Kanto Research Team",
+        "lastObserved": "2026-11-18",
+        "tags": ["route-encounter", "early-game", "bird"],
+        "verified": true
+      }
+    },
+    {
+      "id": 22,
+      "name": "fearow",
+      "displayName": "Fearow",
+      "genus": "Beak Pokemon",
+      "generation": "generation-i",
+      "isLegendary": false,
+      "isMythical": false,
+      "height": 12,
+      "weight": 380,
+      "baseExperience": 155,
+      "captureRate": 90,
+      "friendship": 70,
+      "genderRatio": {
+        "femalePercent": 50.0,
+        "malePercent": 50.0,
+        "genderless": false
+      },
+      "types": [
+        {"slot": 1, "name": "normal"},
+        {"slot": 2, "name": "flying"}
+      ],
+      "abilities": [
+        {
+          "slot": 1,
+          "name": "keen-eye",
+          "isHidden": false,
+          "effect": "Prevents accuracy from being lowered."
+        },
+        {
+          "slot": 2,
+          "name": "sniper",
+          "isHidden": true,
+          "effect": "Increases the damage of critical hits."
+        }
+      ],
+      "stats": [
+        {"name": "hp", "baseStat": 65, "effort": 0},
+        {"name": "attack", "baseStat": 90, "effort": 0},
+        {"name": "defense", "baseStat": 65, "effort": 0},
+        {"name": "special-attack", "baseStat": 61, "effort": 0},
+        {"name": "special-defense", "baseStat": 61, "effort": 0},
+        {"name": "speed", "baseStat": 100, "effort": 2}
+      ],
+      "training": {
+        "growthRate": "medium-slow",
+        "eggGroups": ["flying"],
+        "hatchCounter": 15,
+        "levelRange": {"minimum": 20, "maximum": 100},
+        "experienceAtLevel100": 1059860
+      },
+      "evolution": {
+        "chain": ["spearow", "fearow"],
+        "stage": 2,
+        "previous": {
+          "species": "spearow",
+          "trigger": "level-up",
+          "minimumLevel": 20
+        },
+        "next": []
+      },
+      "habitat": {
+        "name": "rough-terrain",
+        "climate": "temperate",
+        "locations": ["route-17", "route-18", "victory-road"],
+        "availability": {
+          "day": true,
+          "night": true,
+          "weather": ["clear", "windy", "rain"]
+        }
+      },
+      "moves": [
+        {
+          "name": "drill-peck",
+          "learnMethod": "level-up",
+          "levelLearnedAt": 1,
+          "type": "flying",
+          "power": 80,
+          "accuracy": 100
+        },
+        {
+          "name": "agility",
+          "learnMethod": "level-up",
+          "levelLearnedAt": 25,
+          "type": "psychic",
+          "power": null,
+          "accuracy": null
+        },
+        {
+          "name": "mirror-move",
+          "learnMethod": "level-up",
+          "levelLearnedAt": 32,
+          "type": "flying",
+          "power": null,
+          "accuracy": null
+        }
+      ],
+      "battleProfile": {
+        "roles": ["physical-attacker", "fast-sweeper"],
+        "preferredRange": "high-altitude",
+        "weaknesses": ["electric", "ice", "rock"],
+        "resistances": ["bug", "grass"],
+        "immunities": ["ground", "ghost"]
+      },
+      "market": {
+        "currency": "USD",
+        "estimatedValue": 675.0,
+        "priceBand": {"minimum": 420.0, "maximum": 1100.0},
+        "updatedAt": "2026-12-19T15:15:00Z",
+        "availability": "uncommon",
+        "tradeLevel": 28
+      },
+      "artwork": {
+        "default": "https://assets.example.test/pokemon/22.png",
+        "shiny": "https://assets.example.test/pokemon/22-shiny.png",
+        "sprite": "https://assets.example.test/sprites/22.png"
+      },
+      "metadata": {
+        "recordedBy": "Kanto Research Team",
+        "lastObserved": "2026-10-04",
+        "tags": ["evolved", "fast", "bird"],
+        "verified": true
+      }
+    },
+    {
+      "id": 37,
+      "name": "vulpix",
+      "displayName": "Vulpix",
+      "genus": "Fox Pokemon",
+      "generation": "generation-i",
+      "isLegendary": false,
+      "isMythical": false,
+      "height": 6,
+      "weight": 99,
+      "baseExperience": 60,
+      "captureRate": 190,
+      "friendship": 70,
+      "genderRatio": {
+        "femalePercent": 25.0,
+        "malePercent": 75.0,
+        "genderless": false
+      },
+      "types": [
+        {
+          "slot": 1,
+          "name": "fire",
+          "damageRelations": {
+            "doubleDamageFrom": ["ground", "rock", "water"],
+            "halfDamageFrom": ["bug", "fairy", "fire", "grass", "ice", "steel"],
+            "noDamageFrom": []
+          }
+        }
+      ],
+      "abilities": [
+        {
+          "slot": 1,
+          "name": "flash-fire",
+          "isHidden": false,
+          "effect": "Powers up Fire-type moves when hit by one."
+        },
+        {
+          "slot": 2,
+          "name": "drought",
+          "isHidden": true,
+          "effect": "Turns the sunlight harsh when entering battle."
+        }
+      ],
+      "stats": [
+        {"name": "hp", "baseStat": 38, "effort": 0},
+        {"name": "attack", "baseStat": 41, "effort": 0},
+        {"name": "defense", "baseStat": 40, "effort": 0},
+        {"name": "special-attack", "baseStat": 50, "effort": 0},
+        {"name": "special-defense", "baseStat": 65, "effort": 0},
+        {"name": "speed", "baseStat": 65, "effort": 0}
+      ],
+      "training": {
+        "growthRate": "medium",
+        "eggGroups": ["field"],
+        "hatchCounter": 20,
+        "levelRange": {"minimum": 1, "maximum": 100},
+        "experienceAtLevel100": 1000000
+      },
+      "evolution": {
+        "chain": ["vulpix", "ninetales"],
+        "stage": 1,
+        "next": [
+          {
+            "species": "ninetales",
+            "trigger": "use-item",
+            "item": "fire-stone",
+            "conditions": ["item-use"]
+          }
+        ]
+      },
+      "habitat": {
+        "name": "grassland",
+        "climate": "warm",
+        "locations": ["route-7", "route-8", "pokemon-mansion"],
+        "availability": {
+          "day": true,
+          "night": true,
+          "weather": ["clear", "sun"]
+        }
+      },
+      "moves": [
+        {
+          "name": "ember",
+          "learnMethod": "level-up",
+          "levelLearnedAt": 1,
+          "type": "fire",
+          "power": 40,
+          "accuracy": 100
+        },
+        {
+          "name": "quick-attack",
+          "learnMethod": "level-up",
+          "levelLearnedAt": 10,
+          "type": "normal",
+          "power": 40,
+          "accuracy": 100
+        },
+        {
+          "name": "flamethrower",
+          "learnMethod": "level-up",
+          "levelLearnedAt": 28,
+          "type": "fire",
+          "power": 90,
+          "accuracy": 100
+        }
+      ],
+      "battleProfile": {
+        "roles": ["special-attacker", "support"],
+        "preferredRange": "mid-range",
+        "weaknesses": ["ground", "rock", "water"],
+        "resistances": ["bug", "fairy", "fire", "grass", "ice", "steel"],
+        "immunities": []
+      },
+      "market": {
+        "currency": "USD",
+        "estimatedValue": 310.0,
+        "priceBand": {"minimum": 180.0, "maximum": 520.0},
+        "updatedAt": "2026-12-21T11:45:00Z",
+        "availability": "uncommon",
+        "tradeLevel": 18
+      },
+      "artwork": {
+        "default": "https://assets.example.test/pokemon/37.png",
+        "shiny": "https://assets.example.test/pokemon/37-shiny.png",
+        "sprite": "https://assets.example.test/sprites/37.png"
+      },
+      "metadata": {
+        "recordedBy": "Kanto Research Team",
+        "lastObserved": "2026-12-01",
+        "tags": ["fire-type", "stone-evolution", "fox"],
+        "verified": true
+      }
+    }
+  ]
+}

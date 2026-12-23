@@ -1,0 +1,10 @@
+{
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-26",
+            "path": "/Users/Roger/Library/Java/JavaVirtualMachines/temurin-26.0.2.1/Contents/Home",
+            "default": true
+        }
+    ]
+}

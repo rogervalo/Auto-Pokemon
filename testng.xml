@@ -6,6 +6,7 @@
 		<parameter name="password" value="test@123" />
 		<classes>
 			<class name="com.rogelio.mx.test.Tests" />
+			<class name="com.rogelio.mx.test.TestResstAssured" />
 		</classes>
 	</test>
 </suite>
