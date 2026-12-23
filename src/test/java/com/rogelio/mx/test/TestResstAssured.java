@@ -9,7 +9,6 @@ import static com.github.tomakehurst.wiremock.client.WireMock.put;
 import static com.github.tomakehurst.wiremock.client.WireMock.patch;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
-import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
@@ -26,43 +25,24 @@ import java.util.Objects;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.stubbing.Scenario;
 import io.restassured.response.Response;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import static com.rogelio.mx.constants.ApiConstants.API_BASE_URL;
 import static io.restassured.RestAssured.given;
 
-public class TestResstAssured {
+/**
+ * Pruebas de la API de Pokemon: conserva los casos originales y agrega CRUD simulado.
+ * Las pruebas WireMock heredan su ciclo de vida de {@link WireMockTestBase}.
+ */
+public class TestResstAssured extends WireMockTestBase {
 
 	private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 	private static final String JSON_CONTENT_TYPE = "application/json";
 	private static final String DELETE_SCENARIO = "delete-spearow";
 
-	private WireMockServer wireMockServer;
-
-	@BeforeClass
-	public void startWireMock() {
-		wireMockServer = new WireMockServer(options().dynamicPort());
-		wireMockServer.start();
-	}
-
-	@AfterClass(alwaysRun = true)
-	public void stopWireMock() {
-		if (wireMockServer != null && wireMockServer.isRunning()) {
-			wireMockServer.stop();
-		}
-	}
-
-	@BeforeMethod
-	public void resetWireMockStubs() {
-		wireMockServer.resetAll();
-	}
-
+	/** R001: consulta el bloque original y comprueba que la lista no venga vacia. */
 	@Test(description = "R001: The user should be able to see all the pokemons on the first page results on pokedex")
 	public void testOne() {
 		Response response = given()
@@ -72,12 +52,14 @@ public class TestResstAssured {
 				.when()
 				.get("pokemon");
 
+		// REST Assured mide el tiempo en milisegundos; el limite evita respuestas excesivamente lentas.
 		response.then()
 				.statusCode(200)
 				.time(lessThan(10000L));
 		assertThat(response.jsonPath().getList("results")).isNotEmpty();
 	}
 
+	/** R002: verifica que el primer resultado del bloque sea Spearow. */
 	@Test(description = "R002: The user should be able to identify the name of the first pokemon")
 	public void test002() {
 		Response response = given()
@@ -95,6 +77,7 @@ public class TestResstAssured {
 				.isEqualTo("spearow");
 	}
 
+	/** Comprueba que la API exponga exactamente los cinco tipos de concurso esperados. */
 	@Test(description = "R002: The user should be able to identify all the pokemons contest type")
 	public void test003() {
 		Response response = given()
@@ -110,6 +93,7 @@ public class TestResstAssured {
 		assertThat(contestTypes).containsExactlyInAnyOrder("cool", "beauty", "cute", "smart", "tough");
 	}
 
+	/** Sirve el fixture completo desde WireMock y valida campos simples y anidados del JSON. */
 	@Test(description = "GET returns the full local Pokemon catalog and validates nested JSON")
 	public void getCompletePokemonCatalog() throws IOException {
 		wireMockServer.stubFor(get(urlEqualTo("/api/pokemon"))
@@ -133,6 +117,7 @@ public class TestResstAssured {
 		assertThat(response.jsonPath().getInt("pagination.total")).isEqualTo(3);
 	}
 
+	/** Simula dos rutas de consulta y comprueba que ambas devuelvan el mismo Pokemon. */
 	@Test(description = "GET looks up a Pokemon by ID and by name")
 	public void getPokemonByIdAndName() throws IOException {
 		String spearow = readPokemonFromFixture(21);
@@ -158,6 +143,7 @@ public class TestResstAssured {
 		assertThat(byId.jsonPath().getInt("height")).isEqualTo(3);
 	}
 
+	/** Configura la respuesta 404 y valida tanto el estado HTTP como el cuerpo de error. */
 	@Test(description = "GET returns 404 when a Pokemon is not found")
 	public void getUnknownPokemonReturnsNotFound() {
 		wireMockServer.stubFor(get(urlPathEqualTo("/api/pokemon/999"))
@@ -173,6 +159,7 @@ public class TestResstAssured {
 				.body("error", equalTo("Pokemon not found"));
 	}
 
+	/** Simula la creacion y verifica el recurso, el codigo 201 y sus cabeceras. */
 	@Test(description = "POST creates a Pokemon and returns its Location and Content-Type")
 	public void postCreatesPokemon() {
 		String payload = """
@@ -202,6 +189,7 @@ public class TestResstAssured {
 				.body("types[0].name", equalTo("normal"));
 	}
 
+	/** Simula el reemplazo completo del recurso con PUT y comprueba varios campos actualizados. */
 	@Test(description = "PUT replaces a complete Pokemon resource")
 	public void putUpdatesPokemonCompletely() {
 		String payload = """
@@ -230,6 +218,7 @@ public class TestResstAssured {
 		assertThat(response.jsonPath().getString("name")).isEqualTo("spearow");
 	}
 
+	/** Simula una actualizacion parcial: solo envia el nivel y el apodo. */
 	@Test(description = "PATCH updates selected Pokemon fields without changing the others")
 	public void patchUpdatesSelectedPokemonFields() {
 		String payload = """
@@ -257,6 +246,7 @@ public class TestResstAssured {
 				.body("nickname", equalTo("Aerial Ace"));
 	}
 
+	/** Usa un escenario WireMock para devolver 200 antes del borrado y 404 despues. */
 	@Test(description = "DELETE removes a Pokemon and a later GET returns 404")
 	public void deletePokemonThenReturnsNotFound() throws IOException {
 		String spearow = readPokemonFromFixture(21);
@@ -274,6 +264,7 @@ public class TestResstAssured {
 				.whenScenarioStateIs("deleted")
 				.willReturn(jsonResponse(404, "{\"status\":404,\"error\":\"Pokemon not found\"}")));
 
+		// Cada peticion avanza el escenario: existente -> borrado -> no encontrado.
 		wireMockRequest().get("/api/pokemon/21").then().statusCode(200);
 		wireMockRequest().delete("/api/pokemon/21").then()
 				.statusCode(204)
@@ -283,10 +274,12 @@ public class TestResstAssured {
 				.body("error", equalTo("Pokemon not found"));
 	}
 
+	/** Centraliza la URL base de WireMock para que las pruebas solo indiquen la ruta. */
 	private io.restassured.specification.RequestSpecification wireMockRequest() {
 		return given().baseUri(wireMockServer.baseUrl());
 	}
 
+	/** Construye respuestas JSON con el mismo Content-Type para todos los stubs. */
 	private static com.github.tomakehurst.wiremock.client.ResponseDefinitionBuilder jsonResponse(
 			int status, String body) {
 		return aResponse()
@@ -295,6 +288,7 @@ public class TestResstAssured {
 				.withBody(body);
 	}
 
+	/** Lee el fixture del classpath como UTF-8 y falla claramente si no esta disponible. */
 	private static String readMockPokemonData() throws IOException {
 		try (InputStream input = Objects.requireNonNull(
 				TestResstAssured.class.getResourceAsStream("/mock-pokemon-data.json"),
@@ -303,6 +297,7 @@ public class TestResstAssured {
 		}
 	}
 
+	/** Extrae del fixture un registro por ID y lo serializa para usarlo como respuesta individual. */
 	private static String readPokemonFromFixture(int id) throws IOException {
 		JsonNode results = OBJECT_MAPPER.readTree(readMockPokemonData()).path("results");
 		for (JsonNode pokemon : results) {
